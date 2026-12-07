@@ -62,13 +62,19 @@ export function Vault() {
             </div>
             <div className="vault-fact">
               <MonoLabel index="2.2">Code</MonoLabel>
-              <h3>Immutable program</h3>
-              <p>After the audit the upgrade authority is revoked. Nobody can patch in a backdoor or swap the code</p>
+              <h3>Public program</h3>
+              <p>
+                The code runs on Solana in the open. During the beta the team keeps the upgrade key, and every upgrade
+                is visible on chain
+              </p>
             </div>
             <div className="vault-fact">
               <MonoLabel index="2.3">Control</MonoLabel>
-              <h3>No admin keys</h3>
-              <p>No pause switch, no fee switch, no owner. Every parameter is a constant in the program</p>
+              <h3>One team switch</h3>
+              <p>
+                The team can pause new positions with its own post-quantum key. Closing, deposits and withdrawals keep
+                working. Fees and limits are constants
+              </p>
             </div>
           </div>
         </div>

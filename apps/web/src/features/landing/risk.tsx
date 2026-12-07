@@ -43,7 +43,7 @@ export function Risk() {
           no="§1"
           label="Risk parameters"
           title="Constants, not settings"
-          lede="Every number below is compiled into the program. With no admin key there is nobody who could change them later"
+          lede="Every number below is compiled into the program. Changing one takes a program upgrade, and every upgrade is public on Solana"
         />
         <div className="risk">
           <table className="ptable">

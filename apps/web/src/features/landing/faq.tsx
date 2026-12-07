@@ -11,7 +11,7 @@ const QA: [string, string][] = [
   ],
   [
     'What happens if I lose the seed file',
-    'The seed file is the only way to withdraw. Nobody can recover it for you, there is no admin and no backdoor. Keep an offline copy',
+    'The seed file is the only way to withdraw. Nobody can recover it for you: the team holds no key to your account. Keep an offline copy',
   ],
   [
     'Why two transactions to withdraw',
@@ -23,7 +23,7 @@ const QA: [string, string][] = [
   ],
   [
     'Who sets the fees and limits',
-    'The program. Fees, leverage, margin and caps are constants, the upgrade authority is revoked after audit and there are no admin keys',
+    'The program. Fees, leverage, margin and caps are constants in the code. During the beta the team keeps the upgrade key, and every upgrade is public on Solana',
   ],
   [
     'How is the price protected',
