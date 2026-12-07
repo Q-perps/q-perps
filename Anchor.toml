@@ -1,0 +1,22 @@
+[toolchain]
+anchor_version = "1.2.2"
+package_manager = "bun"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+q_perps = "4C7BAakBDfMWEqkQy8HBPJUNiaUXpM77iWnFndNMzLxK"
+
+[programs.localnet]
+q_perps = "4C7BAakBDfMWEqkQy8HBPJUNiaUXpM77iWnFndNMzLxK"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "bun test --cwd packages/qperps-sdk"
+
+[hooks]

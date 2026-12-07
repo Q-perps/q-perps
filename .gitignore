@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+.env.local
+.env.*.local
+apps/api/src/generated/
+
+# Solana / Anchor build artifacts
+target/
+test-ledger/
+.anchor/
+_refs/
+_shots/
+assets-src/blender/out/
+promo/
+
+# one-time key journal of the team scripts (public intent fields, keep it on the signing machine)
+.wots-journal.json
+
+.env
+target/

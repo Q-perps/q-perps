@@ -1,0 +1,32 @@
+{
+  "name": "@qperps/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "swc src -d dist --strip-leading-paths --config-file .swcrc",
+    "start": "bun dist/main.js",
+    "start:node": "node dist/main.js",
+    "dev": "swc src -d dist --strip-leading-paths --config-file .swcrc && API_DOCS=1 node --env-file-if-exists=../../.env --env-file-if-exists=../../.env.local dist/main.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.4.2",
+    "@nestjs/core": "12.4.2",
+    "@nestjs/platform-express": "12.4.2",
+    "@nestjs/swagger": "12.1.1",
+    "@qperps/sdk": "workspace:*",
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.98.4",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.4.2",
+    "@swc/cli": "0.8.2",
+    "@swc/core": "1.16.22",
+    "@types/express": "5.0.6"
+  }
+}

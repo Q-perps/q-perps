@@ -1,0 +1,18 @@
+[workspace]
+members = ["programs/*"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+# mainnet: optimize for size, program rent ~2.35 SOL instead of ~2.93 (tests pass on this build)
+opt-level = "z"
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

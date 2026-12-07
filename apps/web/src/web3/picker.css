@@ -1,0 +1,151 @@
+/* Wallet picker: vault dialog (DESIGN.md). Falls back to literal tokens when the global ones are absent. */
+.wp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(6 7 8 / 0.72);
+  backdrop-filter: blur(3px);
+}
+.wp {
+  position: relative;
+  width: min(100%, clamp(22rem, 28vw, 40rem));
+  padding: clamp(1.25rem, 1.4vw, 2.25rem);
+  background: var(--vault-2, #0b100f);
+  border: 1px solid var(--vault-line, #1a2422);
+  border-radius: 2px;
+  color: var(--fg, #ebe6df);
+  font-family: var(--font-text, ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(0.875rem, 0.55vw + 0.5rem, 1.25rem);
+}
+.wp-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--acid, #79e36a);
+  border-style: solid;
+  border-width: 0;
+}
+.wp-tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.wp-tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.wp-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+.wp-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+.wp-head {
+  position: relative;
+  display: grid;
+  gap: 0.35em;
+  padding-right: 2rem;
+}
+.wp-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel, #8a958f);
+}
+.wp h2 {
+  margin: 0;
+  font-size: 1.35em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.wp-x {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--steel, #8a958f);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.wp-x:hover {
+  border-color: var(--vault-line, #1a2422);
+  color: var(--fg, #ebe6df);
+}
+.wp-note {
+  margin: 0.75em 0 1.25em;
+  color: var(--steel, #8a958f);
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.wp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5em;
+}
+.wp-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  width: 100%;
+  padding: 0.7em 0.85em;
+  background: var(--vault, #040605);
+  border: 1px solid var(--vault-line, #1a2422);
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.wp-item:hover,
+.wp-item:focus-visible {
+  border-color: var(--acid, #79e36a);
+}
+.wp-item img {
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 2px;
+}
+.wp-noicon {
+  width: 1.75em;
+  height: 1.75em;
+  background: repeating-linear-gradient(45deg, var(--vault-line, #1a2422) 0 1px, transparent 1px 5px);
+  border: 1px solid var(--vault-line, #1a2422);
+}
+.wp-name {
+  flex: 1;
+  text-align: left;
+}
+.wp-tag {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acid, #79e36a);
+}
+.wp-install .wp-tag {
+  color: var(--steel, #8a958f);
+}
+.wp-empty {
+  margin: 1em 0 0;
+  color: var(--steel, #8a958f);
+  font-size: 0.85em;
+}

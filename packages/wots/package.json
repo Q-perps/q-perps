@@ -1,0 +1,22 @@
+{
+  "name": "@qperps/wots",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "Q-Perps WOTS one-time signatures over SHA-256 (n=32, w=16) and the on-chain intent encoding",
+  "exports": {
+    ".": {
+      "@qperps/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0"
+  }
+}

@@ -1,0 +1,3143 @@
+{
+  "address": "4C7BAakBDfMWEqkQy8HBPJUNiaUXpM77iWnFndNMzLxK",
+  "metadata": {
+    "name": "q_perps",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Q-Perps: post-quantum SOL-PERP exchange (WOTS-gated withdrawals, keyless PDAs, no admin)"
+  },
+  "instructions": [
+    {
+      "name": "accrue",
+      "docs": [
+        "Permissionless crank: brings the borrow indexes up to date."
+      ],
+      "discriminator": [
+        23,
+        76,
+        128,
+        149,
+        229,
+        247,
+        72,
+        228
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_market",
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "burn_ticker",
+      "docs": [
+        "Permissionless: burns all $TICKER held by the program's burn vault.",
+        "",
+        "TODO(buyback route): USDC fees accumulate in `buyback_vault`. The swap USDC -> $TICKER into `burn_vault`",
+        "is added after the token launches (StonkFun pool / Jupiter route is unknown today). It must be a",
+        "permissionless instruction with an on-chain price bound (e.g. Pyth-free TWAP or max slippage vs. the pool",
+        "price), never an admin key."
+      ],
+      "discriminator": [
+        150,
+        218,
+        90,
+        171,
+        68,
+        26,
+        182,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticker_mint",
+          "writable": true
+        },
+        {
+          "name": "burn_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  114,
+                  110,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticker_token_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_position",
+      "docs": [
+        "Closes a position at the Pyth price. Always allowed (no DEX check, works while frozen); the price must be",
+        "published at or after the open."
+      ],
+      "discriminator": [
+        123,
+        134,
+        81,
+        0,
+        49,
+        68,
+        98,
+        98
+      ],
+      "accounts": [
+        {
+          "name": "trading_key",
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account"
+              },
+              {
+                "kind": "account",
+                "path": "position.seq",
+                "account": "Position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "asset_market",
+          "writable": true
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "collateral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyback_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  121,
+                  98,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticker_account",
+          "optional": true
+        },
+        {
+          "name": "ticker_mint",
+          "optional": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_sig_buffer",
+      "docs": [
+        "Returns the rent of an unused buffer to its authority."
+      ],
+      "discriminator": [
+        38,
+        186,
+        20,
+        99,
+        172,
+        172,
+        25,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "sig_buffer"
+          ]
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "commit_pool_withdraw",
+      "discriminator": [
+        247,
+        112,
+        168,
+        160,
+        209,
+        254,
+        14,
+        181
+      ],
+      "accounts": [
+        {
+          "name": "pool_owner",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  111,
+                  119,
+                  110,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "relations": [
+            "sig_buffer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "expiry",
+          "type": "i64"
+        },
+        {
+          "name": "next_pk_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "commit_withdraw",
+      "docs": [
+        "Step 1: verifies the WOTS signature over the withdraw intent, burns the key (rotates to `next_pk_hash`,",
+        "nonce + 1) and records the pending withdrawal. Anyone may submit it (relayer friendly): the signature is",
+        "the authorization."
+      ],
+      "discriminator": [
+        163,
+        85,
+        71,
+        153,
+        136,
+        193,
+        175,
+        191
+      ],
+      "accounts": [
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "relations": [
+            "sig_buffer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "expiry",
+          "type": "i64"
+        },
+        {
+          "name": "next_pk_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_account",
+      "docs": [
+        "Creates a keyless trader account bound to the first WOTS public key hash."
+      ],
+      "discriminator": [
+        99,
+        20,
+        130,
+        119,
+        196,
+        235,
+        131,
+        149
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "first_pk_hash"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "first_pk_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Deposit USDC from any wallet into a trader account."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "depositor",
+          "signer": true
+        },
+        {
+          "name": "from",
+          "writable": true
+        },
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "collateral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "deposit_pool",
+      "docs": [
+        "Adds liquidity to the pool from any wallet. Only the team pool owner can take liquidity out (WOTS)."
+      ],
+      "discriminator": [
+        187,
+        244,
+        122,
+        76,
+        155,
+        46,
+        239,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "depositor",
+          "signer": true
+        },
+        {
+          "name": "from",
+          "writable": true
+        },
+        {
+          "name": "market",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_sol",
+          "writable": true
+        },
+        {
+          "name": "asset_btc",
+          "writable": true
+        },
+        {
+          "name": "asset_eth",
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "execute_pool_withdraw",
+      "docs": [
+        "Pays the committed pool withdrawal. The pool must still cover the 50%-per-side OI cap afterwards."
+      ],
+      "discriminator": [
+        96,
+        176,
+        250,
+        114,
+        170,
+        225,
+        69,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "pool_owner",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  111,
+                  119,
+                  110,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_sol",
+          "writable": true
+        },
+        {
+          "name": "asset_btc",
+          "writable": true
+        },
+        {
+          "name": "asset_eth",
+          "writable": true
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "execute_withdraw",
+      "docs": [
+        "Step 2: transfers exactly the committed amount to the committed recipient. Permissionless."
+      ],
+      "discriminator": [
+        255,
+        93,
+        15,
+        141,
+        187,
+        94,
+        246,
+        162
+      ],
+      "accounts": [
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "collateral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_asset",
+      "docs": [
+        "Creates the market for one asset (0 SOL, 1 BTC, 2 ETH). Deployer only, so a market goes live only when the team",
+        "opens it (launch: SOL); feed id and oracle account come from the `ASSETS` table in code."
+      ],
+      "discriminator": [
+        133,
+        1,
+        51,
+        41,
+        37,
+        45,
+        8,
+        38
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_market",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "asset",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "init_sig_buffer",
+      "docs": [
+        "Creates an empty signature buffer for `wots_owner` (a TraderAccount or the PoolOwner)."
+      ],
+      "discriminator": [
+        240,
+        179,
+        125,
+        58,
+        2,
+        113,
+        19,
+        131
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "wots_owner"
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  105,
+                  103,
+                  98,
+                  117,
+                  102
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wots_owner"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize",
+      "docs": [
+        "One-time setup by the program upgrade authority (nobody can front-run the deploy). Creates the market,",
+        "the three USDC vaults and the WOTS-gated pool owner.",
+        "`max_account_size_usd` and `max_profit_bps` are the launch limits (open positions of one account sum to at most",
+        "this size, a position wins at",
+        "most this share of its size), `live_assets` how many assets trade (1 = SOL), `max_price_age` the oldest Pyth price",
+        "accepted (seconds); fixed for the life of the market."
+      ],
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "deployer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_owner",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  111,
+                  119,
+                  110,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "collateral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyback_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  121,
+                  98,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program",
+          "address": "4C7BAakBDfMWEqkQy8HBPJUNiaUXpM77iWnFndNMzLxK"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "pool_owner_pk_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "max_account_size_usd",
+          "type": "u64"
+        },
+        {
+          "name": "max_profit_bps",
+          "type": "u64"
+        },
+        {
+          "name": "live_assets",
+          "type": "u8"
+        },
+        {
+          "name": "max_price_age",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "liquidate",
+      "docs": [
+        "Permissionless: liquidates a position whose equity (collateral + PnL - borrow fee) is below 10% of size.",
+        "The whole collateral goes to the pool; the position rent goes back to whoever paid it."
+      ],
+      "discriminator": [
+        223,
+        179,
+        226,
+        125,
+        48,
+        46,
+        39,
+        74
+      ],
+      "accounts": [
+        {
+          "name": "liquidator",
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account"
+              },
+              {
+                "kind": "account",
+                "path": "position.seq",
+                "account": "Position"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "asset_market",
+          "writable": true
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "collateral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_position",
+      "docs": [
+        "Opens an isolated-margin position. `side`: 0 long, 1 short. `size_usd` and `collateral` in USDC units."
+      ],
+      "discriminator": [
+        135,
+        128,
+        47,
+        77,
+        15,
+        152,
+        240,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "trading_key",
+          "docs": [
+            "The bound trading key. Pays the position rent (refunded on close)."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account"
+              },
+              {
+                "kind": "account",
+                "path": "account.position_seq",
+                "account": "TraderAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "asset_market",
+          "writable": true
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "dex_pool"
+        },
+        {
+          "name": "collateral_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyback_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  121,
+                  98,
+                  97,
+                  99,
+                  107,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticker_account",
+          "docs": [
+            "Optional: trading key's $TICKER account, for the holder fee exemption."
+          ],
+          "optional": true
+        },
+        {
+          "name": "ticker_mint",
+          "optional": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "asset",
+          "type": "u8"
+        },
+        {
+          "name": "side",
+          "type": "u8"
+        },
+        {
+          "name": "size_usd",
+          "type": "u64"
+        },
+        {
+          "name": "collateral",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_close_only",
+      "docs": [
+        "Team switch for close-only mode, signed by the pool owner WOTS key (one key per switch, like a withdrawal).",
+        "On: no new positions, so open interest only shrinks and the whole pool becomes withdrawable once positions close."
+      ],
+      "discriminator": [
+        87,
+        221,
+        97,
+        12,
+        60,
+        223,
+        31,
+        223
+      ],
+      "accounts": [
+        {
+          "name": "pool_owner",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  111,
+                  119,
+                  110,
+                  101,
+                  114
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "relations": [
+            "sig_buffer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        },
+        {
+          "name": "expiry",
+          "type": "i64"
+        },
+        {
+          "name": "next_pk_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_token",
+      "docs": [
+        "Sets the $TICKER mint once. After this it can never change. Creates the program-owned burn vault."
+      ],
+      "discriminator": [
+        22,
+        161,
+        71,
+        245,
+        113,
+        41,
+        215,
+        234
+      ],
+      "accounts": [
+        {
+          "name": "deployer",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticker_mint"
+        },
+        {
+          "name": "burn_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  114,
+                  110,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticker_token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_trading_key",
+      "docs": [
+        "Binds, replaces or disables (`Pubkey::default()`) the trading key and its limits. WOTS-signed, single step.",
+        "Also unfreezes trading and resets today's loss counter."
+      ],
+      "discriminator": [
+        194,
+        141,
+        145,
+        47,
+        116,
+        188,
+        187,
+        179
+      ],
+      "accounts": [
+        {
+          "name": "account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "account.first_pk_hash",
+                "account": "TraderAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "relations": [
+            "sig_buffer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "trading_key",
+          "type": "pubkey"
+        },
+        {
+          "name": "max_position_size",
+          "type": "u64"
+        },
+        {
+          "name": "daily_loss_limit",
+          "type": "u64"
+        },
+        {
+          "name": "expiry",
+          "type": "i64"
+        },
+        {
+          "name": "next_pk_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "write_sig_buffer",
+      "docs": [
+        "Writes one chunk of the 2144-byte signature at `offset`."
+      ],
+      "discriminator": [
+        35,
+        19,
+        153,
+        105,
+        198,
+        13,
+        237,
+        179
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "sig_buffer"
+          ]
+        },
+        {
+          "name": "sig_buffer",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "offset",
+          "type": "u16"
+        },
+        {
+          "name": "data",
+          "type": "bytes"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "AssetMarket",
+      "discriminator": [
+        88,
+        51,
+        64,
+        116,
+        186,
+        116,
+        219,
+        228
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "PoolOwner",
+      "discriminator": [
+        172,
+        191,
+        153,
+        17,
+        213,
+        188,
+        184,
+        185
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    },
+    {
+      "name": "SigBuffer",
+      "discriminator": [
+        116,
+        109,
+        119,
+        252,
+        248,
+        185,
+        163,
+        247
+      ]
+    },
+    {
+      "name": "TraderAccount",
+      "discriminator": [
+        111,
+        222,
+        42,
+        107,
+        177,
+        76,
+        38,
+        149
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AccountCreated",
+      "discriminator": [
+        70,
+        39,
+        6,
+        173,
+        118,
+        198,
+        190,
+        91
+      ]
+    },
+    {
+      "name": "CloseOnlySet",
+      "discriminator": [
+        73,
+        109,
+        220,
+        7,
+        39,
+        123,
+        200,
+        68
+      ]
+    },
+    {
+      "name": "Deposited",
+      "discriminator": [
+        111,
+        141,
+        26,
+        45,
+        161,
+        35,
+        100,
+        57
+      ]
+    },
+    {
+      "name": "KeyBurned",
+      "discriminator": [
+        223,
+        227,
+        21,
+        253,
+        184,
+        196,
+        148,
+        205
+      ]
+    },
+    {
+      "name": "PositionClosed",
+      "discriminator": [
+        157,
+        163,
+        227,
+        228,
+        13,
+        97,
+        138,
+        121
+      ]
+    },
+    {
+      "name": "PositionLiquidated",
+      "discriminator": [
+        40,
+        107,
+        90,
+        214,
+        96,
+        30,
+        61,
+        128
+      ]
+    },
+    {
+      "name": "PositionOpened",
+      "discriminator": [
+        237,
+        175,
+        243,
+        230,
+        147,
+        117,
+        101,
+        121
+      ]
+    },
+    {
+      "name": "TickerBurned",
+      "discriminator": [
+        180,
+        37,
+        54,
+        152,
+        178,
+        169,
+        156,
+        105
+      ]
+    },
+    {
+      "name": "TradingKeySet",
+      "discriminator": [
+        209,
+        58,
+        44,
+        99,
+        38,
+        83,
+        123,
+        79
+      ]
+    },
+    {
+      "name": "WithdrawCommitted",
+      "discriminator": [
+        92,
+        205,
+        163,
+        220,
+        213,
+        206,
+        167,
+        54
+      ]
+    },
+    {
+      "name": "WithdrawExecuted",
+      "discriminator": [
+        132,
+        197,
+        103,
+        54,
+        18,
+        141,
+        117,
+        0
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Only the deployer can call this"
+    },
+    {
+      "code": 6001,
+      "name": "TickerAlreadySet",
+      "msg": "Ticker mint is already set and frozen forever"
+    },
+    {
+      "code": 6002,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6003,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6004,
+      "name": "BufferOutOfBounds",
+      "msg": "WOTS signature buffer: write out of bounds"
+    },
+    {
+      "code": 6005,
+      "name": "BufferMismatch",
+      "msg": "WOTS signature buffer belongs to another account"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidSignature",
+      "msg": "WOTS signature does not match the account key"
+    },
+    {
+      "code": 6007,
+      "name": "IntentExpired",
+      "msg": "Intent expired"
+    },
+    {
+      "code": 6008,
+      "name": "ExpiryTooFar",
+      "msg": "Intent expiry is too far in the future"
+    },
+    {
+      "code": 6009,
+      "name": "NoPendingWithdrawal",
+      "msg": "No pending withdrawal"
+    },
+    {
+      "code": 6010,
+      "name": "RecipientMismatch",
+      "msg": "Recipient does not match the signed intent"
+    },
+    {
+      "code": 6011,
+      "name": "InsufficientCollateral",
+      "msg": "Insufficient free collateral"
+    },
+    {
+      "code": 6012,
+      "name": "NotTradingKey",
+      "msg": "Signer is not the bound trading key"
+    },
+    {
+      "code": 6013,
+      "name": "TradingFrozen",
+      "msg": "Trading is frozen: daily loss limit hit, re-enable with a WOTS signature"
+    },
+    {
+      "code": 6014,
+      "name": "PositionTooSmall",
+      "msg": "Position too small"
+    },
+    {
+      "code": 6015,
+      "name": "LeverageTooHigh",
+      "msg": "Leverage above 5x: collateral must be at least 20% of size"
+    },
+    {
+      "code": 6016,
+      "name": "PositionTooLarge",
+      "msg": "Open positions of this account would exceed the market limit"
+    },
+    {
+      "code": 6017,
+      "name": "OpenInterestCap",
+      "msg": "Open interest cap for this side reached (50% of the pool)"
+    },
+    {
+      "code": 6018,
+      "name": "UserPositionLimit",
+      "msg": "Position larger than the trading key limit"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidSide",
+      "msg": "Invalid side"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidAsset",
+      "msg": "Unknown market"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidOracle",
+      "msg": "Oracle account is not this market's Pyth price account"
+    },
+    {
+      "code": 6022,
+      "name": "OracleNotVerified",
+      "msg": "Oracle price update is not fully verified"
+    },
+    {
+      "code": 6023,
+      "name": "OracleFeedMismatch",
+      "msg": "Oracle feed id mismatch"
+    },
+    {
+      "code": 6024,
+      "name": "StalePrice",
+      "msg": "Oracle price is stale"
+    },
+    {
+      "code": 6025,
+      "name": "PriceUncertain",
+      "msg": "Oracle confidence interval too wide"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidPrice",
+      "msg": "Oracle price is not positive"
+    },
+    {
+      "code": 6027,
+      "name": "InvalidDexPool",
+      "msg": "Invalid DEX pool account"
+    },
+    {
+      "code": 6028,
+      "name": "DexPriceDeviation",
+      "msg": "Pyth and DEX prices differ by more than 1%: new positions are paused until they converge"
+    },
+    {
+      "code": 6029,
+      "name": "NotLiquidatable",
+      "msg": "Position is not liquidatable"
+    },
+    {
+      "code": 6030,
+      "name": "InvalidFeeExemption",
+      "msg": "Fee exemption accounts are invalid"
+    },
+    {
+      "code": 6031,
+      "name": "PoolReserved",
+      "msg": "Pool withdrawal would leave the pool unable to cover open interest"
+    },
+    {
+      "code": 6032,
+      "name": "TickerNotSet",
+      "msg": "Ticker mint is not set"
+    },
+    {
+      "code": 6033,
+      "name": "CloseOnly",
+      "msg": "Market is close-only: new positions are paused, closing works"
+    },
+    {
+      "code": 6034,
+      "name": "PriceBeforeOpen",
+      "msg": "Closing needs a Pyth price published after the position opened: refresh the oracle and retry"
+    },
+    {
+      "code": 6035,
+      "name": "InvalidLimits",
+      "msg": "Launch limits must be positive"
+    }
+  ],
+  "types": [
+    {
+      "name": "AccountCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "first_pk_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AssetMarket",
+      "docs": [
+        "One perp market (SOL, BTC or ETH) on the shared pool. PDA `[\"asset\", [id]]`, created once per id by the deployer",
+        "with the feed and oracle account fixed in code (`ASSETS`), so creating it grants no power over prices."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u8"
+          },
+          {
+            "name": "feed_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "oracle",
+            "docs": [
+              "Pyth push-oracle PriceUpdateV2 account (shard 0) for this feed."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "long_oi",
+            "docs": [
+              "Open interest of this asset per side, USD (6 decimals). Drives this asset's borrow rate."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "short_oi",
+            "type": "u64"
+          },
+          {
+            "name": "cum_borrow_long",
+            "docs": [
+              "Cumulative borrow-fee index per side (RATE_PRECISION = 100% of size)."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "cum_borrow_short",
+            "type": "u128"
+          },
+          {
+            "name": "last_borrow_update",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CloseOnlySet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "enabled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Deposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KeyBurned",
+      "docs": [
+        "An expired intent was committed: its one-time key is retired (rotated), nothing else happened."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "docs": [
+        "Global market: the shared USDC pool, vaults and fees for every asset. Singleton PDA `[\"market\"]`. It is also the",
+        "token authority of every vault. Per-asset state (oracle, OI, borrow index) lives in `AssetMarket`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "deployer",
+            "docs": [
+              "Key that ran `initialize` (the upgrade authority at deploy time). Its only power: `set_token`, once."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle",
+            "docs": [
+              "Pyth PriceUpdateV2 account for SOL/USD (the sponsored push-feed account)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "ticker_mint",
+            "docs": [
+              "$TICKER mint. Default until `set_token`; then frozen forever."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "ticker_set",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bumps",
+            "docs": [
+              "Bumps of the collateral, pool and buyback vaults."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                3
+              ]
+            }
+          },
+          {
+            "name": "long_oi",
+            "docs": [
+              "Total open interest per side across all assets, USD (6 decimals). The 50%-of-pool cap applies to this sum."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "short_oi",
+            "type": "u64"
+          },
+          {
+            "name": "legacy_cum_borrow_long",
+            "docs": [
+              "v1 (SOL-only) borrow indexes. Unused since multi-asset: each `AssetMarket` keeps its own. Kept so the",
+              "account layout of the live market does not change."
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "legacy_cum_borrow_short",
+            "type": "u128"
+          },
+          {
+            "name": "close_only",
+            "docs": [
+              "Close-only switch, in the slot of the v1 `last_borrow_update` (same layout). `CLOSE_ONLY_ON` (1): new positions",
+              "are refused, closing, liquidations and withdrawals keep working. Any other value: open. Set only by the team",
+              "WOTS key (`set_close_only`)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "collateral_liability",
+            "docs": [
+              "USDC owed to traders (free collateral + collateral locked in positions). Equals the collateral vault balance."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_fees_buyback",
+            "type": "u64"
+          },
+          {
+            "name": "total_fees_pool",
+            "type": "u64"
+          },
+          {
+            "name": "total_burned",
+            "type": "u64"
+          },
+          {
+            "name": "max_account_size_usd",
+            "docs": [
+              "Most one account can hold open across all its positions (both sides), USD (6 decimals). Set once at",
+              "`initialize`, nothing can change it."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_profit_bps",
+            "docs": [
+              "Most a position can win, in bps of its size (10_000 = profit at most 100% of size). Set once at `initialize`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "live_assets",
+            "docs": [
+              "Assets open for trading: ids below this (1 = SOL only). The other asset accounts exist for pool accounting."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "max_price_age",
+            "docs": [
+              "Oldest Pyth price accepted, seconds. Set once at `initialize`."
+            ],
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PendingWithdraw",
+      "docs": [
+        "Committed but not yet executed withdrawal."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "recipient",
+            "docs": [
+              "USDC token account that receives the funds."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "expiry",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolOwner",
+      "docs": [
+        "The team's pool liquidity owner. Singleton PDA `[\"pool_owner\"]`, gated by WOTS only."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "key",
+            "type": {
+              "defined": {
+                "name": "WotsKey"
+              }
+            }
+          },
+          {
+            "name": "pending",
+            "type": {
+              "defined": {
+                "name": "PendingWithdraw"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "docs": [
+        "Isolated-margin position. PDA `[\"position\", account, seq]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "seq",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": "u8"
+          },
+          {
+            "name": "size_usd",
+            "docs": [
+              "Notional, USD (6 decimals)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "collateral",
+            "docs": [
+              "Locked collateral, USDC."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "entry_price",
+            "docs": [
+              "Entry price, USD per unit of the asset (6 decimals)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "entry_borrow_index",
+            "type": "u128"
+          },
+          {
+            "name": "opened_at",
+            "type": "i64"
+          },
+          {
+            "name": "payer",
+            "docs": [
+              "Who paid the rent; gets it back on close or liquidation."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "asset",
+            "docs": [
+              "`AssetMarket` id: 0 SOL, 1 BTC, 2 ETH."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "pnl",
+            "type": "i64"
+          },
+          {
+            "name": "borrow_fee",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          },
+          {
+            "name": "to_user",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionLiquidated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "collateral_to_pool",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": "u8"
+          },
+          {
+            "name": "size_usd",
+            "type": "u64"
+          },
+          {
+            "name": "collateral",
+            "type": "u64"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SigBuffer",
+      "docs": [
+        "Holds a WOTS signature while it is uploaded in chunks (it does not fit in one transaction).",
+        "PDA `[\"sigbuf\", wots_owner, authority]`. Consumed (closed) by the commit that verifies it."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wots_owner",
+            "docs": [
+              "The TraderAccount or PoolOwner the signature is for."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "docs": [
+              "Who created the buffer: the only key that can write chunks, gets the rent back."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "sig",
+            "type": {
+              "array": [
+                "u8",
+                2144
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TickerBurned",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TraderAccount",
+      "docs": [
+        "Keyless trader account. PDA `[\"account\", first_pk_hash]`, so a seed file alone finds it again."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "first_pk_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "key",
+            "type": {
+              "defined": {
+                "name": "WotsKey"
+              }
+            }
+          },
+          {
+            "name": "collateral",
+            "docs": [
+              "Free collateral (USDC, 6 decimals). Collateral locked in positions is stored on each position."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pending",
+            "type": {
+              "defined": {
+                "name": "PendingWithdraw"
+              }
+            }
+          },
+          {
+            "name": "trading_key",
+            "docs": [
+              "Trading key (an ordinary wallet). Can open/close positions, can never withdraw. Default = none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "max_position_size",
+            "docs": [
+              "User limits for the trading key. 0 = no user limit (protocol limits still apply)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "daily_loss_limit",
+            "type": "u64"
+          },
+          {
+            "name": "loss_today",
+            "type": "u64"
+          },
+          {
+            "name": "day_start",
+            "type": "i64"
+          },
+          {
+            "name": "frozen",
+            "type": "bool"
+          },
+          {
+            "name": "position_seq",
+            "type": "u64"
+          },
+          {
+            "name": "open_positions",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "open_size",
+            "docs": [
+              "Sum of the sizes of this account's open positions (USD 6 dp), checked against `Market::max_account_size_usd`."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradingKeySet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "account",
+            "type": "pubkey"
+          },
+          {
+            "name": "trading_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_position_size",
+            "type": "u64"
+          },
+          {
+            "name": "daily_loss_limit",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawCommitted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "expiry",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WotsKey",
+      "docs": [
+        "One-time-signature key state, shared by trader accounts and the pool owner."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pk_hash",
+            "docs": [
+              "sha256(concat of the 67 WOTS chain ends) of the key that signs the next intent."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "nonce",
+            "docs": [
+              "Number of intents signed so far = index of the current key."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

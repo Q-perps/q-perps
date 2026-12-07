@@ -1,0 +1,36 @@
+{
+  "name": "@qperps/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "Q-Perps client: PDAs, instruction builders, WOTS flows, IDL",
+  "exports": {
+    ".": {
+      "@qperps/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./idl.json": "./src/idl/q_perps.json",
+    "./pyth": {
+      "@qperps/source": "./src/pyth.ts",
+      "types": "./dist/pyth.d.ts",
+      "default": "./dist/pyth.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "sync-idl": "cp ../../target/idl/q_perps.json src/idl/q_perps.json && cp ../../target/types/q_perps.ts src/idl/q_perps.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@pythnetwork/pyth-solana-receiver": "0.17.0",
+    "@qperps/wots": "workspace:*",
+    "@solana/web3.js": "1.98.4"
+  },
+  "devDependencies": {
+    "@solana/spl-token": "0.4.14",
+    "litesvm": "1.6.2"
+  }
+}
